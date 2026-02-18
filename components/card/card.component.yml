@@ -1,68 +1,57 @@
-# This is so your IDE knows about the syntax for fixes and autocomplete.
 $schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
 
-# The human readable name.
 name: Card
+status: stable
 
-# Status can be: "experimental", "stable", "deprecated", "obsolete".
-status: experimental
-
-# Schema for the props. We support www.json-schema.org. Learn more about the
-# syntax there.
 props:
   type: object
   properties:
     html_tag:
       type: string
-      title: HTML tag for wrapper
-
-      # Limit the available options by using enums.
+      title: HTML Tag
       enum:
         - article
         - div
-      # Provide a default value
-      default: article
+        - section
+      default: div
 
-# Slots always hold arbitrary markup. We know that beforehand, so no need for
-# a schema for slots.
 slots:
-  # The key is the name of the slot. In your template you will use
-  # {% block content %}.
-  content:
-    title: Content
-    required: true
-    description: The card content.
+  header:
+    title: Card Header
+    description: Contains the card title and description.
     examples:
-      - Hello! I'm card content
+      - '<div class="sdcn-card__title">Card Title</div><div class="sdcn-card__description">Card description</div>'
+  content:
+    title: Card Content
+    description: The main body of the card.
+    examples:
+      - This is the card body content.
+  footer:
+    title: Card Footer
+    description: Optional footer area, often used for actions.
+    examples:
+      - '<button class="sdcn-button sdcn-button--default sdcn-button--size-default">Submit</button>'
 
 thirdPartySettings:
   sdcStorybook:
-    disabledStories:
-      - basic
     parameters:
-      layout: 'centered'
+      layout: centered
     stories:
-      preview:
+      basic:
         props:
-          html_tag: 'div'
+          html_tag: div
         slots:
-          content:
-            - '<img class="umami-card__image" src="https://placehold.co/800x400"/>'
-            - type: component
-              component: 'umami:title'
-              props:
-                extra_classes:
-                  - umami-card__title
-                label: Preview Story Title
-            - type: component
-              component: 'umami:read-more'
-              props:
-                extra_classes:
-                  - umami-card__read-more
-              slots:
-                text: Learn More
-                icon:
-                  type: icon
-                  icon: 'arrow-long'
-                  attributes:
-                    class: read-more__icon
+          header: '<div class="sdcn-card__title">Notification</div><div class="sdcn-card__description">You have a new message.</div>'
+          content: 'Check your inbox for details about your recent order.'
+          footer: '<button class="sdcn-button sdcn-button--default sdcn-button--size-default">View</button>'
+      noFooter:
+        props:
+          html_tag: article
+        slots:
+          header: '<div class="sdcn-card__title">Article Title</div>'
+          content: 'Card with no footer — just header and content.'
+      contentOnly:
+        props:
+          html_tag: div
+        slots:
+          content: 'A minimal card with content only.'

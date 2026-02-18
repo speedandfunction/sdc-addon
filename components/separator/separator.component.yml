@@ -1,0 +1,33 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Separator
+status: stable
+
+props:
+  type: object
+  properties:
+    orientation:
+      type: string
+      title: Orientation
+      enum:
+        - horizontal
+        - vertical
+      default: horizontal
+    decorative:
+      type: boolean
+      title: Decorative (no semantic meaning)
+      default: true
+
+thirdPartySettings:
+  sdcStorybook:
+    parameters:
+      layout: centered
+    stories:
+      horizontal:
+        props:
+          orientation: horizontal
+          decorative: true
+      vertical:
+        props:
+          orientation: vertical
+          decorative: true

@@ -1,0 +1,51 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Switch
+status: stable
+
+props:
+  type: object
+  properties:
+    label:
+      type: string
+      title: Label Text
+      examples:
+        - Airplane Mode
+    id:
+      type: string
+      title: Field ID
+    name:
+      type: string
+      title: Field Name
+    checked:
+      type: boolean
+      title: On/Off State
+      default: false
+    disabled:
+      type: boolean
+      title: Disabled
+      default: false
+
+thirdPartySettings:
+  sdcStorybook:
+    parameters:
+      layout: centered
+    stories:
+      off:
+        props:
+          label: Airplane Mode
+          id: switch-airplane
+          name: airplane-mode
+          checked: false
+      on:
+        props:
+          label: Notifications
+          id: switch-notifications
+          name: notifications
+          checked: true
+      disabled:
+        props:
+          label: Disabled switch
+          id: switch-disabled
+          name: disabled
+          disabled: true

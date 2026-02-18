@@ -1,0 +1,46 @@
+.sdcn-alert {
+  position: relative;
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid #e4e4e7;
+  padding: 1rem;
+}
+
+.sdcn-alert__title {
+  margin: 0 0 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.sdcn-alert__description {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: inherit;
+  opacity: 0.8;
+}
+
+.sdcn-alert--default {
+  background-color: #ffffff;
+  color: #18181b;
+  border-color: #e4e4e7;
+}
+
+.sdcn-alert--destructive {
+  background-color: #fff1f2;
+  color: #b91c1c;
+  border-color: #fca5a5;
+}
+
+.sdcn-alert--warning {
+  background-color: #fffbeb;
+  color: #92400e;
+  border-color: #fcd34d;
+}
+
+.sdcn-alert--success {
+  background-color: #f0fdf4;
+  color: #166534;
+  border-color: #86efac;
+}

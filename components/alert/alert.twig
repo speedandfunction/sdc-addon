@@ -1,0 +1,8 @@
+<div{{ attributes.addClass('sdcn-alert').addClass('sdcn-alert--' ~ variant|default('default')) }} role="alert">
+  {% if title %}
+    <h5 class="sdcn-alert__title">{{ title }}</h5>
+  {% endif %}
+  <div class="sdcn-alert__description">
+    {% block description %}{{ description }}{% endblock %}
+  </div>
+</div>

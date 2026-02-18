@@ -1,0 +1,24 @@
+<div{{ attributes.addClass('sdcn-accordion').setAttribute('data-type', type|default('single')) }}>
+  {% for item in items %}
+    {% set item_id = 'sdcn-accordion-item-' ~ loop.index %}
+    <div class="sdcn-accordion__item{% if item.disabled %} sdcn-accordion__item--disabled{% endif %}">
+      <h3 class="sdcn-accordion__heading">
+        <button
+          class="sdcn-accordion__trigger"
+          type="button"
+          aria-expanded="false"
+          aria-controls="{{ item_id }}"
+          {% if item.disabled %}disabled{% endif %}
+        >
+          <span>{{ item.trigger }}</span>
+          <svg class="sdcn-accordion__chevron" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+      </h3>
+      <div class="sdcn-accordion__panel" id="{{ item_id }}" hidden>
+        <div class="sdcn-accordion__content">{{ item.content }}</div>
+      </div>
+    </div>
+  {% endfor %}
+</div>

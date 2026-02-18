@@ -1,0 +1,54 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Tabs
+status: stable
+
+props:
+  type: object
+  properties:
+    tabs:
+      type: array
+      title: Tab Definitions
+      items:
+        type: object
+        properties:
+          id:
+            type: string
+            title: Tab ID (unique)
+          label:
+            type: string
+            title: Tab Label
+          content:
+            type: string
+            title: Tab Panel Content
+          active:
+            type: boolean
+            title: Initially Active
+            default: false
+      examples:
+        - - id: tab-account
+            label: Account
+            content: Make changes to your account here.
+            active: true
+          - id: tab-password
+            label: Password
+            content: Change your password here.
+
+thirdPartySettings:
+  sdcStorybook:
+    parameters:
+      layout: padded
+    stories:
+      default:
+        props:
+          tabs:
+            - id: tab-account
+              label: Account
+              content: Make changes to your account settings here.
+              active: true
+            - id: tab-password
+              label: Password
+              content: Change your password here. After saving, you will be logged out.
+            - id: tab-notifications
+              label: Notifications
+              content: Configure how you receive notifications.

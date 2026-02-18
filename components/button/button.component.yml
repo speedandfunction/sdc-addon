@@ -1,0 +1,104 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Button
+status: stable
+
+props:
+  type: object
+  properties:
+    variant:
+      type: string
+      title: Variant
+      enum:
+        - default
+        - destructive
+        - outline
+        - secondary
+        - ghost
+        - link
+      default: default
+    size:
+      type: string
+      title: Size
+      enum:
+        - default
+        - sm
+        - lg
+        - icon
+      default: default
+    disabled:
+      type: boolean
+      title: Disabled
+      default: false
+    html_tag:
+      type: string
+      title: HTML Tag
+      enum:
+        - button
+        - a
+      default: button
+    url:
+      type: string
+      title: URL (when html_tag is a)
+      format: iri-reference
+
+slots:
+  content:
+    title: Button Content
+    description: The label or inner content of the button.
+    examples:
+      - Click me
+
+thirdPartySettings:
+  sdcStorybook:
+    parameters:
+      layout: centered
+    stories:
+      default:
+        props:
+          variant: default
+          size: default
+        slots:
+          content: Button
+      destructive:
+        props:
+          variant: destructive
+        slots:
+          content: Delete
+      outline:
+        props:
+          variant: outline
+        slots:
+          content: Outline
+      secondary:
+        props:
+          variant: secondary
+        slots:
+          content: Secondary
+      ghost:
+        props:
+          variant: ghost
+        slots:
+          content: Ghost
+      link:
+        props:
+          variant: link
+          html_tag: a
+          url: '#'
+        slots:
+          content: Link
+      small:
+        props:
+          size: sm
+        slots:
+          content: Small
+      large:
+        props:
+          size: lg
+        slots:
+          content: Large
+      disabled:
+        props:
+          disabled: true
+        slots:
+          content: Disabled

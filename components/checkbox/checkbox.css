@@ -1,0 +1,61 @@
+.sdcn-checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sdcn-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 0.25rem;
+  border: 1px solid #18181b;
+  background-color: #ffffff;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s, border-color 0.15s;
+  position: relative;
+}
+
+.sdcn-checkbox:checked {
+  background-color: #18181b;
+  border-color: #18181b;
+}
+
+.sdcn-checkbox:checked::after {
+  content: '';
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.3rem;
+  height: 0.55rem;
+  border: 2px solid #ffffff;
+  border-top: none;
+  border-left: none;
+  transform: translate(-50%, -60%) rotate(45deg);
+}
+
+.sdcn-checkbox:focus-visible {
+  outline: 2px solid #18181b;
+  outline-offset: 2px;
+}
+
+.sdcn-checkbox:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.sdcn-checkbox__label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  color: #18181b;
+  cursor: pointer;
+}
+
+.sdcn-checkbox:disabled + .sdcn-checkbox__label {
+  cursor: not-allowed;
+  opacity: 0.5;
+}

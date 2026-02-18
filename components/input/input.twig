@@ -1,0 +1,16 @@
+<div class="sdcn-input-wrapper">
+  {% if label %}
+    <label class="sdcn-label" for="{{ id }}">
+      {{ label }}{% if required %}<span class="sdcn-label__required" aria-hidden="true"> *</span>{% endif %}
+    </label>
+  {% endif %}
+  <input
+    {{ attributes.addClass('sdcn-input') }}
+    type="{{ input_type|default('text') }}"
+    {% if id %}id="{{ id }}"{% endif %}
+    {% if name %}name="{{ name }}"{% endif %}
+    {% if placeholder %}placeholder="{{ placeholder }}"{% endif %}
+    {% if disabled %}disabled{% endif %}
+    {% if required %}required{% endif %}
+  />
+</div>

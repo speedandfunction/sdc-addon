@@ -1,0 +1,14 @@
+<div class="sdcn-checkbox-wrapper">
+  <input
+    {{ attributes.addClass('sdcn-checkbox') }}
+    type="checkbox"
+    {% if id %}id="{{ id }}"{% endif %}
+    {% if name %}name="{{ name }}"{% endif %}
+    {% if checked %}checked{% endif %}
+    {% if disabled %}disabled{% endif %}
+    {% if required %}required{% endif %}
+  />
+  {% if label %}
+    <label class="sdcn-checkbox__label" for="{{ id }}">{{ label }}</label>
+  {% endif %}
+</div>

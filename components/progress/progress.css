@@ -1,0 +1,17 @@
+.sdcn-progress {
+  position: relative;
+  height: 0.5rem;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 9999px;
+  background-color: #f4f4f5;
+}
+
+.sdcn-progress__indicator {
+  height: 100%;
+  width: 100%;
+  flex: 1;
+  background-color: #18181b;
+  transition: transform 0.4s ease;
+  border-radius: 9999px;
+}

@@ -1,0 +1,61 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Checkbox
+status: stable
+
+props:
+  type: object
+  properties:
+    label:
+      type: string
+      title: Label Text
+      examples:
+        - Accept terms and conditions
+    id:
+      type: string
+      title: Field ID
+    name:
+      type: string
+      title: Field Name
+    checked:
+      type: boolean
+      title: Checked
+      default: false
+    disabled:
+      type: boolean
+      title: Disabled
+      default: false
+    required:
+      type: boolean
+      title: Required
+      default: false
+
+thirdPartySettings:
+  sdcStorybook:
+    parameters:
+      layout: centered
+    stories:
+      default:
+        props:
+          label: Accept terms and conditions
+          id: checkbox-terms
+          name: terms
+      checked:
+        props:
+          label: Remember me
+          id: checkbox-remember
+          name: remember
+          checked: true
+      disabled:
+        props:
+          label: Disabled option
+          id: checkbox-disabled
+          name: disabled-option
+          disabled: true
+      disabledChecked:
+        props:
+          label: Disabled and checked
+          id: checkbox-disabled-checked
+          name: disabled-checked
+          disabled: true
+          checked: true

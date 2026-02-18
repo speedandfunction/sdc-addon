@@ -1,0 +1,14 @@
+<nav{{ attributes.addClass('sdcn-breadcrumb') }} aria-label="Breadcrumb">
+  <ol class="sdcn-breadcrumb__list">
+    {% for item in items %}
+      <li class="sdcn-breadcrumb__item">
+        {% if item.current %}
+          <span class="sdcn-breadcrumb__page" aria-current="page">{{ item.label }}</span>
+        {% else %}
+          <a class="sdcn-breadcrumb__link" href="{{ item.url }}">{{ item.label }}</a>
+          <span class="sdcn-breadcrumb__separator" aria-hidden="true">{{ separator|default('/') }}</span>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+</nav>

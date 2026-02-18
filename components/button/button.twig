@@ -1,0 +1,10 @@
+<{{ html_tag|default('button') }}
+  {{ attributes
+    .addClass('sdcn-button')
+    .addClass('sdcn-button--' ~ variant|default('default'))
+    .addClass('sdcn-button--size-' ~ size|default('default'))
+    .setAttribute('href', html_tag == 'a' ? url : null)
+    .setAttribute('disabled', disabled ? 'disabled' : null)
+  }}>
+  {% block content %}{{ content }}{% endblock %}
+</{{ html_tag|default('button') }}>

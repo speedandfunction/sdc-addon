@@ -1,0 +1,62 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Alert
+status: stable
+
+props:
+  type: object
+  properties:
+    variant:
+      type: string
+      title: Variant
+      enum:
+        - default
+        - destructive
+        - warning
+        - success
+      default: default
+    title:
+      type: string
+      title: Alert Title
+
+slots:
+  description:
+    title: Description
+    description: The body text of the alert.
+    examples:
+      - Your session will expire in 5 minutes.
+
+thirdPartySettings:
+  sdcStorybook:
+    parameters:
+      layout: padded
+    stories:
+      default:
+        props:
+          variant: default
+          title: Heads up!
+        slots:
+          description: You can add components to your app using the cli.
+      destructive:
+        props:
+          variant: destructive
+          title: Error
+        slots:
+          description: Your session has expired. Please log in again.
+      warning:
+        props:
+          variant: warning
+          title: Warning
+        slots:
+          description: This action cannot be undone.
+      success:
+        props:
+          variant: success
+          title: Success
+        slots:
+          description: Your changes have been saved successfully.
+      noTitle:
+        props:
+          variant: default
+        slots:
+          description: A simple alert without a title.

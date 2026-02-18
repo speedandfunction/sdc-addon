@@ -1,0 +1,8 @@
+<span{{ attributes.addClass('sdcn-avatar').addClass('sdcn-avatar--' ~ size|default('default')) }}>
+  {% if src %}
+    <img class="sdcn-avatar__image" src="{{ src }}" alt="{{ alt|default('') }}" />
+  {% else %}
+    <span class="sdcn-avatar__fallback" aria-hidden="true">{{ fallback }}</span>
+    {% if alt %}<span class="visually-hidden">{{ alt }}</span>{% endif %}
+  {% endif %}
+</span>

@@ -1,0 +1,17 @@
+<div class="sdcn-switch-wrapper">
+  <button
+    {{ attributes.addClass('sdcn-switch') }}
+    type="button"
+    role="switch"
+    {% if id %}id="{{ id }}"{% endif %}
+    aria-checked="{{ checked ? 'true' : 'false' }}"
+    {% if disabled %}disabled aria-disabled="true"{% endif %}
+    data-state="{{ checked ? 'checked' : 'unchecked' }}"
+  >
+    <input type="hidden" {% if name %}name="{{ name }}"{% endif %} value="{{ checked ? '1' : '0' }}" />
+    <span class="sdcn-switch__thumb" data-state="{{ checked ? 'checked' : 'unchecked' }}"></span>
+  </button>
+  {% if label %}
+    <label class="sdcn-switch__label" for="{{ id }}">{{ label }}</label>
+  {% endif %}
+</div>

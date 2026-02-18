@@ -1,0 +1,62 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Breadcrumb
+status: stable
+
+props:
+  type: object
+  properties:
+    items:
+      type: array
+      title: Breadcrumb Items
+      items:
+        type: object
+        properties:
+          label:
+            type: string
+            title: Label
+          url:
+            type: string
+            title: URL
+            format: iri-reference
+          current:
+            type: boolean
+            title: Current Page
+            default: false
+      examples:
+        - - label: Home
+            url: /
+          - label: Components
+            url: /components
+          - label: Breadcrumb
+            current: true
+    separator:
+      type: string
+      title: Separator Character
+      default: /
+
+thirdPartySettings:
+  sdcStorybook:
+    parameters:
+      layout: padded
+    stories:
+      default:
+        props:
+          separator: /
+          items:
+            - label: Home
+              url: /
+            - label: Docs
+              url: /docs
+            - label: Components
+              url: /docs/components
+            - label: Breadcrumb
+              current: true
+      short:
+        props:
+          separator: '›'
+          items:
+            - label: Home
+              url: /
+            - label: Settings
+              current: true

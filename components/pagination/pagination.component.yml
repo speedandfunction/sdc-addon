@@ -1,0 +1,67 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Pagination
+status: stable
+
+props:
+  type: object
+  properties:
+    current_page:
+      type: integer
+      title: Current Page
+      default: 1
+    total_pages:
+      type: integer
+      title: Total Pages
+    prev_url:
+      type: string
+      title: Previous Page URL
+      format: iri-reference
+    next_url:
+      type: string
+      title: Next Page URL
+      format: iri-reference
+    pages:
+      type: array
+      title: Page Links
+      description: Array of page objects with label, url, and active.
+      items:
+        type: object
+        properties:
+          label:
+            type: string
+          url:
+            type: string
+            format: iri-reference
+          active:
+            type: boolean
+            default: false
+          ellipsis:
+            type: boolean
+            default: false
+
+thirdPartySettings:
+  sdcStorybook:
+    parameters:
+      layout: centered
+    stories:
+      default:
+        props:
+          current_page: 3
+          total_pages: 10
+          prev_url: '?page=2'
+          next_url: '?page=4'
+          pages:
+            - label: '1'
+              url: '?page=1'
+            - label: '2'
+              url: '?page=2'
+            - label: '3'
+              url: '?page=3'
+              active: true
+            - label: '4'
+              url: '?page=4'
+            - label: '…'
+              ellipsis: true
+            - label: '10'
+              url: '?page=10'

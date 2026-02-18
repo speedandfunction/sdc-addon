@@ -1,0 +1,5 @@
+<div
+  {{ attributes.addClass('sdcn-skeleton').addClass('sdcn-skeleton--' ~ variant|default('default')) }}
+  style="{% if width %}width:{{ width }};{% endif %}{% if height %}height:{{ height }};{% endif %}"
+  aria-hidden="true"
+></div>

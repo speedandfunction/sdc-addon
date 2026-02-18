@@ -1,0 +1,73 @@
+.sdcn-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, opacity 0.2s;
+  outline-offset: 2px;
+}
+
+.sdcn-button:focus-visible {
+  outline: 2px solid #1a1a1a;
+  outline-offset: 2px;
+}
+
+.sdcn-button[disabled],
+.sdcn-button--disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* Sizes */
+.sdcn-button--size-default { height: 2.25rem; padding: 0.5rem 1rem; }
+.sdcn-button--size-sm      { height: 2rem;    padding: 0.375rem 0.75rem; font-size: 0.8125rem; border-radius: 0.25rem; }
+.sdcn-button--size-lg      { height: 2.75rem; padding: 0.5rem 2rem;    font-size: 1rem; border-radius: 0.375rem; }
+.sdcn-button--size-icon    { height: 2.25rem; width: 2.25rem; padding: 0; }
+
+/* Variants */
+.sdcn-button--default {
+  background-color: #18181b;
+  color: #fafafa;
+}
+.sdcn-button--default:hover { background-color: #27272a; }
+
+.sdcn-button--destructive {
+  background-color: #ef4444;
+  color: #fafafa;
+}
+.sdcn-button--destructive:hover { background-color: #dc2626; }
+
+.sdcn-button--outline {
+  background-color: transparent;
+  border-color: #e4e4e7;
+  color: #18181b;
+}
+.sdcn-button--outline:hover { background-color: #f4f4f5; }
+
+.sdcn-button--secondary {
+  background-color: #f4f4f5;
+  color: #18181b;
+}
+.sdcn-button--secondary:hover { background-color: #e4e4e7; }
+
+.sdcn-button--ghost {
+  background-color: transparent;
+  color: #18181b;
+}
+.sdcn-button--ghost:hover { background-color: #f4f4f5; }
+
+.sdcn-button--link {
+  background-color: transparent;
+  color: #18181b;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.sdcn-button--link:hover { color: #3f3f46; }

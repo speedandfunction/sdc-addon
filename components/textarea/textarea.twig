@@ -1,0 +1,16 @@
+<div class="sdcn-textarea-wrapper">
+  {% if label %}
+    <label class="sdcn-label" for="{{ id }}">
+      {{ label }}{% if required %}<span class="sdcn-label__required" aria-hidden="true"> *</span>{% endif %}
+    </label>
+  {% endif %}
+  <textarea
+    {{ attributes.addClass('sdcn-textarea').addClass('sdcn-textarea--resize-' ~ resize|default('vertical')) }}
+    {% if id %}id="{{ id }}"{% endif %}
+    {% if name %}name="{{ name }}"{% endif %}
+    {% if placeholder %}placeholder="{{ placeholder }}"{% endif %}
+    {% if rows %}rows="{{ rows }}"{% endif %}
+    {% if disabled %}disabled{% endif %}
+    {% if required %}required{% endif %}
+  ></textarea>
+</div>

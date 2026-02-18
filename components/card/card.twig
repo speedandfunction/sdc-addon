@@ -1,5 +1,17 @@
-<{{ html_tag|default('article') }}{{ attributes.addClass('umami-card') }}>
-  <div class="umami-card__wrapper">
-    {% block content %}{{ content }}{% endblock %}
-  </div>
-</{{ html_tag|default('article') }}>
+<{{ html_tag|default('div') }}{{ attributes.addClass('sdcn-card') }}>
+  {% if header %}
+    <div class="sdcn-card__header">
+      {% block header %}{{ header }}{% endblock %}
+    </div>
+  {% endif %}
+  {% if content %}
+    <div class="sdcn-card__content">
+      {% block content %}{{ content }}{% endblock %}
+    </div>
+  {% endif %}
+  {% if footer %}
+    <div class="sdcn-card__footer">
+      {% block footer %}{{ footer }}{% endblock %}
+    </div>
+  {% endif %}
+</{{ html_tag|default('div') }}>

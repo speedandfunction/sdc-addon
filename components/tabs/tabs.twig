@@ -1,0 +1,26 @@
+<div{{ attributes.addClass('sdcn-tabs') }}>
+  <div class="sdcn-tabs__list" role="tablist">
+    {% for tab in tabs %}
+      <button
+        class="sdcn-tabs__trigger{% if tab.active %} sdcn-tabs__trigger--active{% endif %}"
+        role="tab"
+        type="button"
+        id="trigger-{{ tab.id }}"
+        aria-controls="{{ tab.id }}"
+        aria-selected="{{ tab.active ? 'true' : 'false' }}"
+        tabindex="{{ tab.active ? '0' : '-1' }}"
+      >{{ tab.label }}</button>
+    {% endfor %}
+  </div>
+  {% for tab in tabs %}
+    <div
+      class="sdcn-tabs__panel"
+      role="tabpanel"
+      id="{{ tab.id }}"
+      aria-labelledby="trigger-{{ tab.id }}"
+      {% if not tab.active %}hidden{% endif %}
+    >
+      {{ tab.content }}
+    </div>
+  {% endfor %}
+</div>

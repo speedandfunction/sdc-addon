@@ -1,0 +1,10 @@
+<div
+  {{ attributes.addClass('sdcn-progress') }}
+  role="progressbar"
+  aria-label="{{ label|default('Progress') }}"
+  aria-valuenow="{{ value }}"
+  aria-valuemin="0"
+  aria-valuemax="100"
+>
+  <div class="sdcn-progress__indicator" style="transform: translateX(-{{ 100 - value }}%)"></div>
+</div>

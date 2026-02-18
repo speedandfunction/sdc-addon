@@ -1,0 +1,33 @@
+<nav{{ attributes.addClass('sdcn-pagination') }} aria-label="Pagination">
+  <ul class="sdcn-pagination__list">
+    {% if prev_url %}
+      <li class="sdcn-pagination__item">
+        <a class="sdcn-pagination__link sdcn-pagination__link--prev" href="{{ prev_url }}" aria-label="Go to previous page">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          <span>Previous</span>
+        </a>
+      </li>
+    {% endif %}
+
+    {% for page in pages %}
+      <li class="sdcn-pagination__item">
+        {% if page.ellipsis %}
+          <span class="sdcn-pagination__ellipsis" aria-hidden="true">…</span>
+        {% elseif page.active %}
+          <span class="sdcn-pagination__link sdcn-pagination__link--active" aria-current="page" aria-label="Page {{ page.label }}">{{ page.label }}</span>
+        {% else %}
+          <a class="sdcn-pagination__link" href="{{ page.url }}" aria-label="Go to page {{ page.label }}">{{ page.label }}</a>
+        {% endif %}
+      </li>
+    {% endfor %}
+
+    {% if next_url %}
+      <li class="sdcn-pagination__item">
+        <a class="sdcn-pagination__link sdcn-pagination__link--next" href="{{ next_url }}" aria-label="Go to next page">
+          <span>Next</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+      </li>
+    {% endif %}
+  </ul>
+</nav>

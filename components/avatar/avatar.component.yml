@@ -1,0 +1,58 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Avatar
+status: stable
+
+props:
+  type: object
+  properties:
+    src:
+      type: string
+      title: Image Source URL
+      format: iri-reference
+    alt:
+      type: string
+      title: Alt Text
+      default: ''
+    fallback:
+      type: string
+      title: Fallback Initials or Text
+      examples:
+        - JD
+        - AB
+    size:
+      type: string
+      title: Size
+      enum:
+        - sm
+        - default
+        - lg
+      default: default
+
+thirdPartySettings:
+  sdcStorybook:
+    parameters:
+      layout: centered
+    stories:
+      withImage:
+        props:
+          src: 'https://i.pravatar.cc/150?img=3'
+          alt: 'Jane Doe'
+          fallback: JD
+          size: default
+      fallback:
+        props:
+          fallback: JD
+          size: default
+      small:
+        props:
+          src: 'https://i.pravatar.cc/150?img=5'
+          alt: User
+          size: sm
+          fallback: U
+      large:
+        props:
+          src: 'https://i.pravatar.cc/150?img=8'
+          alt: User
+          size: lg
+          fallback: AB

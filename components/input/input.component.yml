@@ -1,0 +1,78 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Input
+status: stable
+
+props:
+  type: object
+  properties:
+    input_type:
+      type: string
+      title: Input Type
+      enum:
+        - text
+        - email
+        - password
+        - number
+        - search
+        - tel
+        - url
+        - date
+      default: text
+    placeholder:
+      type: string
+      title: Placeholder
+      examples:
+        - Enter your email…
+    label:
+      type: string
+      title: Label
+    name:
+      type: string
+      title: Field Name
+    id:
+      type: string
+      title: Field ID
+    disabled:
+      type: boolean
+      title: Disabled
+      default: false
+    required:
+      type: boolean
+      title: Required
+      default: false
+
+thirdPartySettings:
+  sdcStorybook:
+    parameters:
+      layout: centered
+    stories:
+      default:
+        props:
+          input_type: text
+          label: Name
+          placeholder: John Doe
+          id: input-name
+          name: name
+      email:
+        props:
+          input_type: email
+          label: Email
+          placeholder: you@example.com
+          id: input-email
+          name: email
+      password:
+        props:
+          input_type: password
+          label: Password
+          placeholder: ••••••••
+          id: input-password
+          name: password
+      disabled:
+        props:
+          input_type: text
+          label: Disabled field
+          placeholder: Cannot edit
+          disabled: true
+          id: input-disabled
+          name: disabled

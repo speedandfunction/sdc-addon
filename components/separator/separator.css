@@ -1,0 +1,15 @@
+.sdcn-separator {
+  background-color: #e4e4e7;
+  flex-shrink: 0;
+}
+
+.sdcn-separator--horizontal {
+  height: 1px;
+  width: 100%;
+}
+
+.sdcn-separator--vertical {
+  height: 100%;
+  width: 1px;
+  display: inline-block;
+}

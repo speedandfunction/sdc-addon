@@ -1,0 +1,8 @@
+<div
+  {{ attributes
+    .addClass('sdcn-separator')
+    .addClass('sdcn-separator--' ~ orientation|default('horizontal'))
+    .setAttribute('role', decorative ? 'none' : 'separator')
+    .setAttribute('aria-orientation', not decorative ? orientation|default('horizontal') : null)
+  }}
+></div>
